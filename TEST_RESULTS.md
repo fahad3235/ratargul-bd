@@ -1,6 +1,6 @@
 # Ratargul BD — Test Results
 
-Run #602, 11 December 2026, 15:00 slot. All tests run for real; nothing
+Run #604, 11 December 2026, 15:00 slot. All tests run for real; nothing
 invented.
 
 ## Unit tests — `node tests/test.js`

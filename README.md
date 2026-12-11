@@ -117,5 +117,5 @@ Every dated or numbered fact was verified 11 December 2026:
 
 ## Status
 
-Built and tested locally 11 December 2026 (factory run #602). Offline
+Built and tested locally 11 December 2026 (factory run #604). Offline
 single-page app; no server, no accounts, no tracking.
