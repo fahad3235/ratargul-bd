@@ -1,0 +1,100 @@
+// ratargul-bd — data. All dated/numbered facts verified 2026-12-11 against
+// Wikipedia (Ratargul Swamp Forest), Banglapedia, bdnews24 (Nov 2025 cost
+// report) and Sylhet rainfall records. Where sources disagree the app says
+// so instead of picking one number silently. Costs are REPORTED Nov 2025
+// figures, labelled as such in the UI — confirm on the day.
+const DATA = {
+  app: 'ratargul-bd',
+  // 6 verified facts shown on the Guide tab
+  facts: [
+    { id: 'only', en: 'Ratargul is the only freshwater swamp forest of its kind in Bangladesh — a forest that stands in water for months every year. It is often called the "Amazon of Bangladesh".', bn: 'রাতারগুল বাংলাদেশের একমাত্র মিষ্টি পানির জলাবন — এমন বন যেখানে গাছ মাসের পর মাস পানিতে দাঁড়িয়ে থাকে। একে প্রায়ই "বাংলাদেশের আমাজন" বলা হয়।', src: 'Wikipedia — Ratargul Swamp Forest' },
+    { id: 'where', en: 'It stands in Fatehpur Union, Gowainghat Upazila, Sylhet district — about 26 km from Sylhet city — on the south bank of the Gowain (Goain) River, fed by water coming through Chengir Khal.', bn: 'এটি সিলেট জেলার গোয়াইনঘাট উপজেলার ফতেহপুর ইউনিয়নে — সিলেট শহর থেকে প্রায় ২৬ কিমি দূরে — গোয়াইন (গোয়াইন) নদীর দক্ষিণ তীরে, চেংগির খাল দিয়ে আসা পানিতে প্লাবিত।', src: 'Wikipedia — Ratargul Swamp Forest' },
+    { id: 'area', en: 'The wider wetland covers 3,325.61 acres (about 1,346 hectares). The dense forest core is about 504 acres (about 204 hectares), declared a Special Biodiversity Conservation Area on 31 May 2015.', bn: 'বৃহত্তর জলাভূমির আয়তন ৩,৩২৫.৬১ একর (প্রায় ১,৩৪৬ হেক্টর)। ঘন বনের মূল অংশ প্রায় ৫০৪ একর (প্রায় ২০৪ হেক্টর), ৩১ মে ২০১৫ তারিখে বিশেষ জীববৈচিত্র্য সংরক্ষণ এলাকা ঘোষণা করা হয়।', src: 'Wikipedia — Ratargul Swamp Forest' },
+    { id: 'water', en: 'In the monsoon the water rises 6–9 m (20–30 ft) deep and the trees stay submerged for 4–7 months a year. In the other months the water is about 3 m deep — the forest never fully dries out.', bn: 'বর্ষায় পানি ৬–৯ মিটার (২০–৩০ ফুট) গভীর হয়, আর গাছ বছরে ৪–৭ মাস পানিতে ডুবে থাকে। অন্য মাসগুলোতে পানি প্রায় ৩ মিটার গভীর থাকে — বন কখনো পুরোপুরি শুকায় না।', src: 'Wikipedia — Ratargul Swamp Forest' },
+    { id: 'rain', en: 'Sylhet records about 4,162 mm of average annual rainfall — the wettest corner of Bangladesh. That rain, the Gowain River and Chengir Khal together keep Ratargul flooded.', bn: 'সিলেটে বছরে গড়ে প্রায় ৪,১৬২ মিমি বৃষ্টি হয় — বাংলাদেশের সবচেয়ে বেশি বৃষ্টির এলাকা। এই বৃষ্টি, গোয়াইন নদী ও চেংগির খাল মিলে রাতারগুলকে প্লাবিত রাখে।', src: 'Sylhet rainfall records' },
+    { id: 'guide', en: 'You can explore the forest only by small local wooden boat, poled or paddled by a boatman — engine boats ("traller") are only for the approach. A watchtower inside the forest gives a viewpoint. Forest Department permission and a local guide are required; going in unguided is unsafe, with submerged roots and shifting water.', bn: 'বনের ভেতরে ঘোরা যায় শুধু ছোট স্থানীয় কাঠের নৌকায় — মাঝি বাঁশ দিয়ে ঠেলে বা বৈঠা বেয়ে চালান; ইঞ্জিনের নৌকা ("ট্রলার") শুধু যাওয়ার পথে। বনের ভেতরে একটি ওয়াচটাওয়ার থেকে চারপাশ দেখা যায়। বন বিভাগের অনুমতি ও স্থানীয় গাইড লাগে; গাইড ছাড়া ঢোকা বিপজ্জনক — ডুবে থাকা শিকড় আর বদলে যাওয়া পানির জন্য।', src: 'Wikipedia — Ratargul Swamp Forest; travel guides' }
+  ],
+  // Area breakdown
+  area: {
+    totalAcres: '3,325.61', totalHa: '1,346',
+    coreAcres: '504', coreHa: '204',
+    declared: '31 May 2015'
+  },
+  // Why it floods — explainer (from the verified facts above)
+  flood: {
+    en: 'Ratargul sits in a low bowl beside the Gowain River. Monsoon rain — Sylhet gets about 4,162 mm a year — swells the river, and water pours in through Chengir Khal. The bowl fills 6–9 m deep and the forest becomes a lake with trees standing in it. As the dry season comes, the water drains away slowly, but about 3 m stays all year — so the trees never stand on dry land.',
+    bn: 'রাতারগুল গোয়াইন নদীর পাশে একটি নিচু বাটির মতো জায়গায়। বর্ষার বৃষ্টি — সিলেটে বছরে প্রায় ৪,১৬২ মিমি — নদী ফুলিয়ে দেয়, আর চেংগির খাল দিয়ে পানি ঢোকে। বাটিটি ৬–৯ মিটার গভীরে ভরে যায়, বন হয়ে যায় গাছ-দাঁড়ানো এক হ্রদ। শুষ্ক মৌসুমে পানি ধীরে ধীরে কমে, তবে প্রায় ৩ মিটার সারা বছর থাকে — তাই গাছ কখনো শুকনো মাটিতে দাঁড়ায় না।'
+  },
+  // Boat ghats + reported Nov 2025 costs (labelled as reported in the UI)
+  ghats: [
+    { id: 'majher', en: 'Majher Ghat', bn: 'মাঝের ঘাট', boat: 750, noteEn: 'Small wooden boat, poled/paddled inside the forest.', noteBn: 'ছোট কাঠের নৌকা, বনের ভেতরে বাঁশ দিয়ে ঠেলে বা বৈঠা বেয়ে চালানো হয়।' },
+    { id: 'chourangi', en: 'Chourangi Ghat', bn: 'চৌরঙ্গী ঘাট', boat: 750, noteEn: 'Small wooden boat, poled/paddled inside the forest.', noteBn: 'ছোট কাঠের নৌকা, বনের ভেতরে বাঁশ দিয়ে ঠেলে বা বৈঠা বেয়ে চালানো হয়।' },
+    { id: 'motor', en: 'Motor Ghat', bn: 'মোটর ঘাট', boat: 850, noteEn: 'Small wooden boat, poled/paddled inside the forest.', noteBn: 'ছোট কাঠের নৌকা, বনের ভেতরে বাঁশ দিয়ে ঠেলে বা বৈঠা বেয়ে চালানো হয়।' }
+  ],
+  entryFee: 57.50,
+  studentFee: 30,
+  boatCapacity: 5,
+  // 12-month water calendar. Levels: 0 low, 1 rising, 2 falling, 3 high.
+  // High Jul–Oct (peak flooded-forest); Nov–Feb falling/dry, birdwatching;
+  // Mar–May lowest, walkable in parts, hot; Jun rising. Sources differ on
+  // the best-months range (Jul–Oct vs May–Oct) — the app says so.
+  months: [
+    { m: 1, en: 'January', bn: 'জানুয়ারি', level: 2, depthEn: '~3 m', depthBn: 'প্রায় ৩ মি', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'Dry and cool — birdwatching season; wildlife is easier to see as the water falls.', noteBn: 'শুষ্ক ও ঠান্ডা — পাখি দেখার মৌসুম; পানি কমায় বন্যপ্রাণী দেখা সহজ।' },
+    { m: 2, en: 'February', bn: 'ফেব্রুয়ারি', level: 2, depthEn: '~3 m', depthBn: 'প্রায় ৩ মি', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'Dry and cool — birdwatching season; the forest floor is visible in places.', noteBn: 'শুষ্ক ও ঠান্ডা — পাখি দেখার মৌসুম; কোথাও কোথাও বনের মাটি দেখা যায়।' },
+    { m: 3, en: 'March', bn: 'মার্চ', level: 0, depthEn: '~3 m, lowest', depthBn: 'প্রায় ৩ মি, সর্বনিম্ন', accessEn: 'Boat + walk in parts', accessBn: 'নৌকা + কিছু অংশে হাঁটা', noteEn: 'Lowest water — walkable in parts, but hot. The forest never fully dries.', noteBn: 'সবচেয়ে কম পানি — কিছু অংশে হাঁটা যায়, তবে গরম। বন কখনো পুরোপুরি শুকায় না।' },
+    { m: 4, en: 'April', bn: 'এপ্রিল', level: 0, depthEn: '~3 m, lowest', depthBn: 'প্রায় ৩ মি, সর্বনিম্ন', accessEn: 'Boat + walk in parts', accessBn: 'নৌকা + কিছু অংশে হাঁটা', noteEn: 'Lowest water — walkable in parts, hot. Check with the boatman before you go.', noteBn: 'সবচেয়ে কম পানি — কিছু অংশে হাঁটা যায়, গরম। যাওয়ার আগে মাঝির সঙ্গে জেনে নিন।' },
+    { m: 5, en: 'May', bn: 'মে', level: 0, depthEn: '~3 m, lowest', depthBn: 'প্রায় ৩ মি, সর্বনিম্ন', accessEn: 'Boat + walk in parts', accessBn: 'নৌকা + কিছু অংশে হাঁটা', noteEn: 'Lowest water, hot. Some sources count May as the start of the best season — others say July. The water level on the day decides.', noteBn: 'সবচেয়ে কম পানি, গরম। কিছু উৎস মে-কে সেরা মৌসুমের শুরু বলে — অন্যরা বলে জুলাই। সেদিনের পানির স্তরই ঠিক করে।' },
+    { m: 6, en: 'June', bn: 'জুন', level: 1, depthEn: '3–6 m, rising', depthBn: '৩–৬ মি, বাড়ছে', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'Monsoon arrives — the water rises fast and the flooded forest begins.', noteBn: 'বর্ষা আসে — পানি দ্রুত বাড়ে, প্লাবিত বন শুরু হয়।' },
+    { m: 7, en: 'July', bn: 'জুলাই', level: 3, depthEn: '6–9 m', depthBn: '৬–৯ মি', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'High water — the peak flooded-forest boat experience. Trees stand deep in water.', noteBn: 'উঁচু পানি — প্লাবিত বনের সেরা নৌকা ভ্রমণ। গাছ গভীর পানিতে দাঁড়িয়ে।' },
+    { m: 8, en: 'August', bn: 'আগস্ট', level: 3, depthEn: '6–9 m', depthBn: '৬–৯ মি', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'High water — peak season. The classic Ratargul picture: green canopy over still water.', noteBn: 'উঁচু পানি — শীর্ষ মৌসুম। রাতারগুলের চেনা ছবি: স্থির পানির উপর সবুজ ছাদ।' },
+    { m: 9, en: 'September', bn: 'সেপ্টেম্বর', level: 3, depthEn: '6–9 m', depthBn: '৬–৯ মি', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'High water — peak season; the forest is at its greenest.', noteBn: 'উঁচু পানি — শীর্ষ মৌসুম; বন সবচেয়ে সবুজ।' },
+    { m: 10, en: 'October', bn: 'অক্টোবর', level: 3, depthEn: '6–9 m', depthBn: '৬–৯ মি', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'High water into early October, then falling. Last month of the peak boat season.', noteBn: 'অক্টোবরের শুরু পর্যন্ত উঁচু পানি, তারপর কমতে থাকে। শীর্ষ নৌকা মৌসুমের শেষ মাস।' },
+    { m: 11, en: 'November', bn: 'নভেম্বর', level: 2, depthEn: '~3 m, falling', depthBn: 'প্রায় ৩ মি, কমছে', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'Water falling — dry, cool birdwatching season begins; wildlife more visible.', noteBn: 'পানি কমছে — শুষ্ক, ঠান্ডা পাখি দেখার মৌসুম শুরু; বন্যপ্রাণী বেশি দেখা যায়।' },
+    { m: 12, en: 'December', bn: 'ডিসেম্বর', level: 2, depthEn: '~3 m', depthBn: 'প্রায় ৩ মি', accessEn: 'Boat only', accessBn: 'শুধু নৌকা', noteEn: 'Dry and cool — birdwatching season; the watchtower gives a clear view over the canopy.', noteBn: 'শুষ্ক ও ঠান্ডা — পাখি দেখার মৌসুম; ওয়াচটাওয়ার থেকে ছাদের উপর পরিষ্কার দৃশ্য।' }
+  ],
+  // 8 species cards
+  species: [
+    { id: 'hijol', en: 'Hijol', bn: 'হিজল', sci: 'Barringtonia acutangula', type: 'tree', whereEn: 'Dominates the swamp — flood-tolerant, stands in deep water for months.', whereBn: 'জলাবনে সবচেয়ে বেশি — বন্যা সহ্য করে, মাসের পর মাস গভীর পানিতে দাঁড়িয়ে থাকে।', noteEn: 'One of the two trees that define Ratargul.', noteBn: 'রাতারগুলকে চেনায় এমন দুটি গাছের একটি।' },
+    { id: 'koroch', en: 'Koroch', bn: 'করচ', sci: 'Pongamia pinnata', type: 'tree', whereEn: 'Dominates the swamp beside hijol — its roots hold the waterlogged soil.', whereBn: 'হিজলের পাশে জলাবনে সবচেয়ে বেশি — এর শিকড় পানিতে ভেজা মাটি ধরে রাখে।', noteEn: 'One of the two trees that define Ratargul.', noteBn: 'রাতারগুলকে চেনায় এমন দুটি গাছের একটি।' },
+    { id: 'kadam', en: 'Kadam', bn: 'কদম', sci: 'Neolamarckia cadamba', type: 'tree', whereEn: 'Grows in the swamp forest; known for its round, fragrant monsoon flowers.', whereBn: 'জলাবনে জন্মে; গোল, সুগন্ধি বর্ষার ফুলের জন্য পরিচিত।', noteEn: 'A monsoon tree of the wet lowlands.', noteBn: 'আর্দ্র নিচু এলাকার বর্ষার গাছ।' },
+    { id: 'jarul', en: 'Jarul', bn: 'জারুল', sci: 'Lagerstroemia speciosa', type: 'tree', whereEn: 'Grows in the swamp forest; known for its purple summer flowers.', whereBn: 'জলাবনে জন্মে; গ্রীষ্মের বেগুনি ফুলের জন্য পরিচিত।', noteEn: 'Adds colour to the green canopy in summer.', noteBn: 'গ্রীষ্মে সবুজ ছাদে রঙ যোগ করে।' },
+    { id: 'murta', en: 'Murta', bn: 'মুর্তা', sci: 'Schumannianthus dichotomus', type: 'plant', whereEn: 'A cane that grows in clumps at the water’s edge and in the shallows.', whereBn: 'পানির ধারে ও অগভীর জায়গায় ঝোপ হয়ে জন্মানো এক ধরনের বেত।', noteEn: 'A reed-like cane of the wetland margins.', noteBn: 'জলাভূমির কিনারার বেতজাতীয় গাছ।' },
+    { id: 'waterbirds', en: 'Waterbirds', bn: 'জলচর পাখি', sci: 'Various species', type: 'bird', whereEn: 'Herons, egrets and other wetland birds — easiest to spot in the dry months, November to February.', whereBn: 'বক, সারস ও অন্যান্য জলচর পাখি — নভেম্বর থেকে ফেব্রুয়ারি শুষ্ক মাসে দেখা সবচেয়ে সহজ।', noteEn: 'Best seen in the dry, cool birdwatching season.', noteBn: 'শুষ্ক, ঠান্ডা পাখি দেখার মৌসুমে সবচেয়ে ভালো দেখা যায়।' },
+    { id: 'monkeys', en: 'Monkeys', bn: 'বানর', sci: 'Various species', type: 'mammal', whereEn: 'Move through the canopy above the water — watch the treetops from the boat.', whereBn: 'পানির উপরে গাছের ছাদে ঘোরে — নৌকা থেকে গাছের ডগায় চোখ রাখুন।', noteEn: 'More visible when the water is low and the canopy is closer.', noteBn: 'পানি কম থাকলে ও ছাদ কাছাকাছি থাকলে বেশি দেখা যায়।' },
+    { id: 'monitor', en: 'Water monitor', bn: 'গোসাপ', sci: 'Varanus salvator', type: 'reptile', whereEn: 'A large lizard of the wetlands — basks on half-submerged branches and banks.', whereBn: 'জলাভূমির বড় গিরগিটি — আধা-ডোবা ডাল ও পাড়ে রোদ পোহায়।', noteEn: 'Look, don’t approach — it is shy but strong.', noteBn: 'দেখুন, কাছে যাবেন না — লাজুক, তবে শক্তিশালী।' }
+  ],
+  checklist: [
+    { id: 'water', en: 'Confirm the water level with your boatman before you travel', bn: 'যাওয়ার আগে মাঝির সঙ্গে পানির স্তর জেনে নিন' },
+    { id: 'guide', en: 'Go with a local boatman / guide — never enter unguided', bn: 'স্থানীয় মাঝি / গাইডের সঙ্গে যান — গাইড ছাড়া ঢুকবেন না' },
+    { id: 'jacket', en: 'Wear a life jacket on the boat', bn: 'নৌকায় লাইফ জ্যাকেট পরুন' },
+    { id: 'bag', en: 'Bring a waterproof bag for phone and camera', bn: 'ফোন ও ক্যামেরার জন্য জলরোধী ব্যাগ নিন' },
+    { id: 'cash', en: 'Carry cash — entry and boat are paid on the spot', bn: 'নগদ টাকা নিন — প্রবেশ ও নৌকার ভাড়া সেখানেই দিতে হয়' },
+    { id: 'early', en: 'Arrive early — the light is best in the morning', bn: 'ভোরে পৌঁছান — সকালের আলো সবচেয়ে ভালো' },
+    { id: 'shoes', en: 'Wear shoes that can get wet', bn: 'ভিজতে পারে এমন জুতা পরুন' },
+    { id: 'litter', en: 'Take your litter back — do not break branches or feed animals', bn: 'আবর্জনা ফিরিয়ে আনুন — ডাল ভাঙবেন না, প্রাণীকে খাবার দেবেন না' }
+  ],
+  // 10 quiz questions — every answer comes from the verified facts above
+  quiz: [
+    { qEn: 'How far is Ratargul from Sylhet city?', qBn: 'রাতারগুল সিলেট শহর থেকে কত দূরে?', optsEn: ['About 26 km', 'About 5 km', 'About 60 km', 'About 120 km'], optsBn: ['প্রায় ২৬ কিমি', 'প্রায় ৫ কিমি', 'প্রায় ৬০ কিমি', 'প্রায় ১২০ কিমি'], a: 0, factEn: 'Ratargul is in Gowainghat Upazila, about 26 km from Sylhet city.', factBn: 'রাতারগুল গোয়াইনঘাট উপজেলায়, সিলেট শহর থেকে প্রায় ২৬ কিমি দূরে।' },
+    { qEn: 'What makes Ratargul special in Bangladesh?', qBn: 'বাংলাদেশে রাতারগুলকে কী বিশেষ করে তোলে?', optsEn: ['It is the only freshwater swamp forest of its kind', 'It is the largest mangrove forest', 'It is the highest hill forest', 'It is the oldest tea garden'], optsBn: ['এটি এ ধরনের একমাত্র মিষ্টি পানির জলাবন', 'এটি সবচেয়ে বড় ম্যানগ্রোভ বন', 'এটি সবচেয়ে উঁচু পাহাড়ি বন', 'এটি সবচেয়ে পুরনো চা বাগান'], a: 0, factEn: 'Ratargul is the only freshwater swamp forest of its kind in Bangladesh — not a mangrove like the Sundarbans.', factBn: 'রাতারগুল বাংলাদেশে এ ধরনের একমাত্র মিষ্টি পানির জলাবন — সুন্দরবনের মতো ম্যানগ্রোভ নয়।' },
+    { qEn: 'How large is the wider Ratargul wetland?', qBn: 'রাতারগুলের বৃহত্তর জলাভূমি কত বড়?', optsEn: ['3,325.61 acres', '504 acres', '200 acres', '1,000 acres'], optsBn: ['৩,৩২৫.৬১ একর', '৫০৪ একর', '২০০ একর', '১,০০০ একর'], a: 0, factEn: 'The wider wetland is 3,325.61 acres (about 1,346 ha); 504 acres is only the dense core.', factBn: 'বৃহত্তর জলাভূমি ৩,৩২৫.৬১ একর (প্রায় ১,৩৪৬ হেক্টর); ৫০৪ একর শুধু ঘন মূল অংশ।' },
+    { qEn: 'When was the 504-acre core declared a Special Biodiversity Conservation Area?', qBn: '৫০৪ একরের মূল অংশ কবে বিশেষ জীববৈচিত্র্য সংরক্ষণ এলাকা ঘোষণা হয়?', optsEn: ['31 May 2015', '15 June 1977', '26 March 1972', '1 January 2000'], optsBn: ['৩১ মে ২০১৫', '১৫ জুন ১৯৭৭', '২৬ মার্চ ১৯৭২', '১ জানুয়ারি ২০০০'], a: 0, factEn: 'The dense core of about 504 acres was declared a Special Biodiversity Conservation Area on 31 May 2015.', factBn: 'প্রায় ৫০৪ একরের ঘন মূল অংশ ৩১ মে ২০১৫ তারিখে বিশেষ জীববৈচিত্র্য সংরক্ষণ এলাকা ঘোষণা করা হয়।' },
+    { qEn: 'How deep does the water get in the monsoon?', qBn: 'বর্ষায় পানি কত গভীর হয়?', optsEn: ['6–9 m', '1–2 m', '3 m only', '12–15 m'], optsBn: ['৬–৯ মি', '১–২ মি', 'শুধু ৩ মি', '১২–১৫ মি'], a: 0, factEn: 'Monsoon water is 6–9 m (20–30 ft) deep; in other months it is about 3 m.', factBn: 'বর্ষার পানি ৬–৯ মিটার (২০–৩০ ফুট) গভীর হয়; অন্য মাসে প্রায় ৩ মিটার।' },
+    { qEn: 'For how many months a year do the trees stay submerged?', qBn: 'বছরে কত মাস গাছ পানিতে ডুবে থাকে?', optsEn: ['4–7 months', '1–2 months', '10–12 months', 'Never — they stay dry'], optsBn: ['৪–৭ মাস', '১–২ মাস', '১০–১২ মাস', 'কখনোই না — শুকনো থাকে'], a: 0, factEn: 'The trees stay submerged for 4–7 months a year — and the forest never fully dries.', factBn: 'গাছ বছরে ৪–৭ মাস পানিতে ডুবে থাকে — আর বন কখনো পুরোপুরি শুকায় না।' },
+    { qEn: 'When is the peak flooded-forest boat experience?', qBn: 'প্লাবিত বনের সেরা নৌকা ভ্রমণ কখন?', optsEn: ['July–October', 'January–February', 'March–May', 'December only'], optsBn: ['জুলাই–অক্টোবর', 'জানুয়ারি–ফেব্রুয়ারি', 'মার্চ–মে', 'শুধু ডিসেম্বর'], a: 0, factEn: 'July–October is the high-water season. Some sources give a wider May–October range — the app shows both.', factBn: 'জুলাই–অক্টোবর উঁচু পানির মৌসুম। কিছু উৎস মে–অক্টোবর বলে — অ্যাপে দুটোই দেওয়া আছে।' },
+    { qEn: 'Which two trees dominate Ratargul?', qBn: 'রাতারগুলে কোন দুটি গাছ সবচেয়ে বেশি?', optsEn: ['Hijol and koroch', 'Kadam and jarul', 'Sundari and gewa', 'Teak and mahogany'], optsBn: ['হিজল ও করচ', 'কদম ও জারুল', 'সুন্দরী ও গেওয়া', 'সেগুন ও মেহগনি'], a: 0, factEn: 'Hijol (Barringtonia acutangula) and koroch (Pongamia pinnata) dominate the swamp.', factBn: 'হিজল (Barringtonia acutangula) ও করচ (Pongamia pinnata) জলাবনে সবচেয়ে বেশি।' },
+    { qEn: 'What was the reported boat cost from Motor Ghat (Nov 2025)?', qBn: 'মোটর ঘাট থেকে নৌকার ভাড়া কত ছিল বলে জানা যায় (নভেম্বর ২০২৫)?', optsEn: ['About Tk 850', 'About Tk 300', 'About Tk 1,500', 'About Tk 57.50'], optsBn: ['প্রায় ৮৫০ টাকা', 'প্রায় ৩০০ টাকা', 'প্রায় ১,৫০০ টাকা', 'প্রায় ৫৭.৫০ টাকা'], a: 0, factEn: 'Reported November 2025: about Tk 850 from Motor Ghat, about Tk 750 from Majher/Chourangi Ghat. Confirm on the day.', factBn: 'নভেম্বর ২০২৫-এর খবর: মোটর ঘাট থেকে প্রায় ৮৫০ টাকা, মাঝের/চৌরঙ্গী ঘাট থেকে প্রায় ৭৫০ টাকা। যাওয়ার দিন জেনে নিন।' },
+    { qEn: 'What was the reported entry fee per person (Nov 2025)?', qBn: 'জনপ্রতি প্রবেশমূল্য কত ছিল বলে জানা যায় (নভেম্বর ২০২৫)?', optsEn: ['Tk 57.50 (students Tk 30)', 'Tk 500', 'Free', 'Tk 100'], optsBn: ['৫৭.৫০ টাকা (শিক্ষার্থী ৩০ টাকা)', '৫০০ টাকা', 'ফ্রি', '১০০ টাকা'], a: 0, factEn: 'Reported November 2025: Tk 57.50 per person, Tk 30 for students. Confirm on the day.', factBn: 'নভেম্বর ২০২৫-এর খবর: জনপ্রতি ৫৭.৫০ টাকা, শিক্ষার্থীদের ৩০ টাকা। যাওয়ার দিন জেনে নিন।' }
+  ],
+  glossary: [
+    { termEn: 'Swamp forest', termBn: 'জলাবন', defEn: 'A forest that stands in water for part of the year — Ratargul is Bangladesh’s only freshwater one.', defBn: 'বছরের কিছু সময় পানিতে দাঁড়িয়ে থাকা বন — রাতারগুল বাংলাদেশের একমাত্র মিষ্টি পানির জলাবন।' },
+    { termEn: 'Ghat', termBn: 'ঘাট', defEn: 'A landing place on a riverbank — where boats are hired. Ratargul’s ghats are Majher, Chourangi and Motor.', defBn: 'নদীর পাড়ে নৌকা ভাড়ার জায়গা — রাতারগুলের ঘাট মাঝের, চৌরঙ্গী ও মোটর।' },
+    { termEn: 'Traller', termBn: 'ট্রলার', defEn: 'An engine boat — used for the approach to the forest, not inside it. Inside, boats are poled or paddled.', defBn: 'ইঞ্জিনের নৌকা — বনে যাওয়ার পথে ব্যবহৃত হয়, ভেতরে নয়। ভেতরে নৌকা বাঁশ দিয়ে ঠেলে বা বৈঠা বেয়ে চালানো হয়।' },
+    { termEn: 'Chengir Khal', termBn: 'চেংগির খাল', defEn: 'The canal that feeds Ratargul with water from the Gowain River.', defBn: 'গোয়াইন নদী থেকে রাতারগুলে পানি আনা খাল।' },
+    { termEn: 'Hijol', termBn: 'হিজল', defEn: 'Barringtonia acutangula — one of the two trees that dominate Ratargul; it tolerates months under water.', defBn: 'Barringtonia acutangula — রাতারগুলের প্রধান দুটি গাছের একটি; মাসের পর মাস পানিতে ডুবে থাকতে পারে।' },
+    { termEn: 'Koroch', termBn: 'করচ', defEn: 'Pongamia pinnata — the other dominant tree of the swamp.', defBn: 'Pongamia pinnata — জলাবনের অন্য প্রধান গাছ।' },
+    { termEn: 'Watchtower', termBn: 'ওয়াচটাওয়ার', defEn: 'A tower inside the forest for looking out over the canopy and the water.', defBn: 'বনের ভেতরে ছাদ ও পানির উপর দৃশ্য দেখার টাওয়ার।' },
+    { termEn: 'Special Biodiversity Conservation Area', termBn: 'বিশেষ জীববৈচিত্র্য সংরক্ষণ এলাকা', defEn: 'A protected status given to the 504-acre dense core of Ratargul on 31 May 2015.', defBn: '৩১ মে ২০১৫ তারিখে রাতারগুলের ৫০৪ একরের ঘন মূল অংশকে দেওয়া সংরক্ষিত মর্যাদা।' }
+  ]
+};
+if (typeof module !== 'undefined') module.exports = DATA;
