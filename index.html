@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ratargul BD — Bangladesh's Freshwater Swamp Forest</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow">Sylhet · Gowainghat · Freshwater Swamp Forest</p>
+        <h1>Ratargul BD</h1>
+        <p class="tagline" data-i18n="tagline">Bangladesh’s only freshwater swamp forest — the flooded forest of Sylhet, and how to visit it by boat.</p>
+      </div>
+      <button id="langBtn" class="lang-btn" type="button">বাংলা</button>
+    </div>
+    <svg class="swamp-svg" width="260" height="110" viewBox="0 0 260 110" aria-label="Trees standing in swamp water" role="img">
+      <path d="M10 108 Q130 96 250 108" fill="none" stroke="#7fc4b2" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#2e7d5b">
+        <ellipse cx="60" cy="38" rx="34" ry="24"/>
+        <ellipse cx="130" cy="28" rx="40" ry="28"/>
+        <ellipse cx="200" cy="40" rx="32" ry="22"/>
+      </g>
+      <g stroke="#1d5c43" stroke-width="4" stroke-linecap="round">
+        <line x1="60" y1="58" x2="60" y2="104"/>
+        <line x1="130" y1="52" x2="130" y2="104"/>
+        <line x1="200" y1="60" x2="200" y2="104"/>
+      </g>
+      <g fill="#7fc4b2">
+        <ellipse cx="95" cy="100" rx="22" ry="5"/>
+        <ellipse cx="165" cy="102" rx="24" ry="5"/>
+      </g>
+      <g stroke="#c9a227" stroke-width="2" stroke-linecap="round">
+        <path d="M30 100 q6 -8 12 0 q6 -8 12 0" fill="none"/>
+        <path d="M210 98 q6 -8 12 0 q6 -8 12 0" fill="none"/>
+      </g>
+    </svg>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="bloom-bar">
+    <span class="pill" id="season-pill">—</span>
+    <span class="note" id="season-note">—</span>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab active" data-tab="guide" type="button" data-i18n="tabGuide">Guide</button>
+  <button class="tab" data-tab="seasons" type="button" data-i18n="tabSeasons">Seasons</button>
+  <button class="tab" data-tab="species" type="button" data-i18n="tabSpecies">Trees &amp; Wildlife</button>
+  <button class="tab" data-tab="planner" type="button" data-i18n="tabPlanner">Boat Planner</button>
+  <button class="tab" data-tab="checklist" type="button" data-i18n="tabChecklist">Checklist</button>
+  <button class="tab" data-tab="quiz" type="button" data-i18n="tabQuiz">Quiz</button>
+  <button class="tab" data-tab="mine" type="button" data-i18n="tabMine">My Visit</button>
+</nav>
+
+<main>
+  <!-- GUIDE -->
+  <section id="tab-guide" class="panel active">
+    <div class="card">
+      <h2 data-i18n="whyTitle">What is Ratargul?</h2>
+      <p data-i18n="whyText"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="areaTitle">How big is it?</h2>
+      <table>
+        <tbody id="area-body"></tbody>
+      </table>
+      <p class="muted" data-i18n="disagreeNote"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="floodTitle">Why does it flood?</h2>
+      <p id="flood-text"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="factsTitle">Verified facts</h2>
+      <div class="grid" id="fact-grid"></div>
+    </div>
+    <div class="card">
+      <h2 data-i18n="glossTitle">Glossary</h2>
+      <div class="grid" id="glossary"></div>
+    </div>
+  </section>
+
+  <!-- SEASONS -->
+  <section id="tab-seasons" class="panel">
+    <div class="card">
+      <h2 data-i18n="seasonsTitle">The water calendar</h2>
+      <p data-i18n="seasonsIntro"></p>
+      <div class="legend" id="season-legend"></div>
+      <div class="month-grid" id="month-grid"></div>
+      <p class="muted" id="season-count"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="pickMonth">Pick a month</h2>
+      <div class="toolbar">
+        <select id="month-pick" aria-label="Pick a month"></select>
+      </div>
+      <div id="month-detail"></div>
+    </div>
+  </section>
+
+  <!-- SPECIES -->
+  <section id="tab-species" class="panel">
+    <div class="card">
+      <h2 data-i18n="speciesTitle">Trees &amp; wildlife</h2>
+      <p data-i18n="speciesIntro"></p>
+      <div class="toolbar">
+        <input type="search" id="sp-search" data-i18n-ph="searchPh" placeholder="Search English / বাংলা…" aria-label="Search species">
+        <button class="chip active" data-type="all" type="button" data-i18n="allTypes">All types</button>
+        <button class="chip" data-type="tree" type="button" data-i18n="typeTree">Tree</button>
+        <button class="chip" data-type="plant" type="button" data-i18n="typePlant">Plant</button>
+        <button class="chip" data-type="bird" type="button" data-i18n="typeBird">Bird</button>
+        <button class="chip" data-type="mammal" type="button" data-i18n="typeMammal">Mammal</button>
+        <button class="chip" data-type="reptile" type="button" data-i18n="typeReptile">Reptile</button>
+        <label><input type="checkbox" id="fav-only"> <span data-i18n="favOnly">Favourites only</span></label>
+      </div>
+      <div class="grid" id="sp-grid"></div>
+      <p class="muted" id="sp-nomatch" hidden data-i18n="noMatch">No species matches that search.</p>
+    </div>
+  </section>
+
+  <!-- PLANNER -->
+  <section id="tab-planner" class="panel">
+    <div class="card">
+      <h2 data-i18n="plannerTitle">Boat planner</h2>
+      <p data-i18n="plannerNote"></p>
+      <div class="form-row">
+        <div class="field"><label for="plan-ghat" data-i18n="ghatLabel">Boat ghat</label><select id="plan-ghat"></select></div>
+        <div class="field"><label for="plan-group" data-i18n="groupLabel">Group size (1–8 people)</label><input type="number" id="plan-group" min="1" max="8" value="4"></div>
+      </div>
+      <div class="field"><label for="plan-students" data-i18n="studentsLabel">Students in the group</label><input type="number" id="plan-students" min="0" max="8" value="0"></div>
+      <p class="muted" data-i18n="capacityNote"></p>
+      <p class="msg" id="plan-msg" role="status"></p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="estimateTitle">Estimated cost</h2>
+      <div id="plan-result"></div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="tab-checklist" class="panel">
+    <div class="card">
+      <h2 data-i18n="checklistTitle">Visit checklist</h2>
+      <div id="check-list"></div>
+      <p class="verdict" id="check-verdict"></p>
+      <button class="btn secondary" id="check-reset" type="button" data-i18n="reset">Reset</button>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="tab-quiz" class="panel">
+    <div class="card">
+      <h2 data-i18n="quizTitle">Quiz — how well do you know Ratargul?</h2>
+      <p data-i18n="quizIntro"></p>
+      <p><span data-i18n="quizBest">Best score</span>: <strong id="quiz-best">0 / 10</strong></p>
+      <div id="quiz-box">
+        <button class="btn" id="quiz-start" type="button" data-i18n="quizStart">Start quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY VISIT -->
+  <section id="tab-mine" class="panel">
+    <div class="card">
+      <h2 data-i18n="sightTitle">Sighting log</h2>
+      <div class="form-row">
+        <div class="field"><label for="sight-date" data-i18n="sightDate">Date</label><input type="date" id="sight-date"></div>
+        <div class="field"><label for="sight-species" data-i18n="sightSpecies">Species seen</label><select id="sight-species"></select></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label for="sight-ghat" data-i18n="sightGhat">Ghat you left from</label><select id="sight-ghat"></select></div>
+        <div class="field"><label for="sight-note" data-i18n="sightNote">Note (optional)</label><input type="text" id="sight-note" maxlength="200"></div>
+      </div>
+      <button class="btn" id="sight-add" type="button" data-i18n="sightAdd">Add sighting</button>
+      <p class="msg" id="sight-msg" role="status"></p>
+      <div id="sight-list"></div>
+      <p class="muted" id="sight-empty" data-i18n="sightEmpty">No sightings yet — add your first one above.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="favTitle">My favourite species</h2>
+      <div class="grid" id="fav-grid"></div>
+      <p class="muted" id="fav-empty" data-i18n="favEmpty">No favourites yet — tap the star on a species.</p>
+    </div>
+    <div class="card">
+      <h2 data-i18n="dataTitle">My data</h2>
+      <p>
+        <button class="btn secondary" id="my-export" type="button" data-i18n="exportBtn">Export JSON</button>
+        <button class="btn secondary" id="my-import" type="button" data-i18n="importBtn">Import JSON</button>
+        <button class="btn danger" id="my-erase" type="button" data-i18n="eraseBtn">Erase everything</button>
+      </p>
+      <textarea class="io" id="io-box" data-i18n-ph="ioPh" placeholder="Exported JSON appears here. Paste JSON here to import."></textarea>
+      <p class="msg" id="io-msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Ratargul BD — an offline guide to Bangladesh’s only freshwater swamp forest. Facts verified 11 December 2026 against Wikipedia (Ratargul Swamp Forest), Banglapedia and Sylhet rainfall records. Boat and entry costs are figures reported in November 2025 (bdnews24 via guides) — confirm on the day. No opening hours or phone numbers are listed — they change.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
